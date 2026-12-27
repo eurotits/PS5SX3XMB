@@ -4200,22 +4200,45 @@ namespace ps5::launcher
 				{
 					switch (action.kind)
 					{
-					case shelf::ui_action::type::launch_xmb:
-						break;
-					case shelf::ui_action::type::launch:
-						ps5::input::usb_keyboard::want(false); // (2026-11-22: no keys pile up for the XMB while the game runs)
+				case shelf::ui_action::type::launch_xmb:
+{
+    // "XMB (Test)" in the Library: boot native vsh.self
+    ps5::input::usb_keyboard::want(false);
 
-						if (data_quit_at)
-						{
-							// PS5SX3 TB15: PS5SX3's data moved: a game started now would write into the old place.
-							ui.show_toast(localized_line(ui.language(), "PS5SX3 closes now: start it again to use the new place."), 5.0f);
-							break;
-						}
+    if (data_quit_at)
+    {
+        ui.show_toast(localized_line(ui.language(), "PS5SX3 closes now: start it again to use the new place."), 5.0f);
+        break;
+    }
 
-						if (app.gd.busy() && !app.gd.moving())
-						{
-							app.gd.stop(); // TB14: the quiet deletion of an old game data folder waits for the next start (the game's reads first)
-						}
+    if (app.gd.busy() && !app.gd.moving())
+    {
+        app.gd.stop();
+    }
+
+#ifndef RPCS3_PS5_HOST
+    if (!firmware_installed() && !firmware_check_off())
+    {
+        ui.show_toast(ui.problem_text("The PS3 firmware is not installed."), 9.0f);
+        break;
+    }
+#endif
+
+    // Reuse the disc-pick path: post-session boot uses disc_game.path
+    app.disc_pick = {};
+    app.disc_pick.key = "XMB_TEST";
+    app.disc_pick.title = "XMB (Test)";
+    app.disc_pick.path = g_cfg_vfs.get_dev_flash() + "/vsh/module/vsh.self";
+    app.disc_pick.kind = "System";
+    app.have_disc_pick = true;
+
+    ps5::log::stage("launcher: XMB (Test) → %s", app.disc_pick.path.c_str());
+
+    result.kind = exit_kind::launch;
+    result.game = k_disc_request; // same sentinel as launch_disc
+    stop = true;
+    break;
+}
 
 						// PS5SX3 TB14.1: a game starts from the game data folder a move switched to: its old folder may go at the next start.
 						if (!app.gd.missing() && ps5::hdd0::confirm_switch(ps5::hdd0::files_in(ps5::paths::config_dir()), ps5::hdd0::current().folder))
