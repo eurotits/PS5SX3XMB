@@ -4200,6 +4200,8 @@ namespace ps5::launcher
 				{
 					switch (action.kind)
 					{
+					case shelf::ui_action::type::launch_xmb:
+						break;
 					case shelf::ui_action::type::launch:
 						ps5::input::usb_keyboard::want(false); // (2026-11-22: no keys pile up for the XMB while the game runs)
 
