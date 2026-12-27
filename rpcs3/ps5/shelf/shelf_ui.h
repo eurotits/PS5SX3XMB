@@ -82,66 +82,65 @@ namespace shelf
 	// What the interface asks the program to do.
 	// (2026-11-22) RPCN's live numbers (the RPCN Browser): the Online Status card's QR code and Square's page
 	inline constexpr const char* k_rpcn_stats_url = "https://rpcs3.net/rpcn";
-
 	struct ui_action
-	{
-		enum class type
-		{
-			none,
-			launch,          // boot games[game]
-			rescan,          // look for games again (and for new packages)
-			set_display_hz,  // the "display_hz" setting changed: the display mode should follow
-			rpcn_save,       // save the account fields below (PS5SX3 TB19.7: and the DNS server; the DNS server alone when the account is empty)
-			rpcn_test,       // save, then connect and authenticate with the account fields below
-			stop_install,    // stop installing packages
-			folders_changed, // TB8: the person added or removed a game folder (user_state::folders): give the list again and look for games
-			uninstall_plan,  // TB9: the Delete Game page opened: work out what deleting the game `key` takes (set_uninstall_plan)
-			uninstall,       // TB9: delete the game `key` as the plan given says, its save data too when `with_saves`
-			check_update,    // TB10: Settings > System Update > Check for updates: read latest.json (update_checked with what it says)
-			download_db,     // TB21: Settings > System Update > Download patches and settings: RPCS3's patch and config databases (db_downloaded)
-			install_update,  // TB10: Cross on "<build> is available: install now?": start the installer, then close (update_started)
-			quit,
-			launch_disc,     // PS5SX3 TB10: start the disc in the drive (set_disc), whose copy the library does not have yet
-			restore_defaults, // PS5SX3 TB13: Cross on "Restore recommended settings?": put the game's own configuration aside (`key`; empty: every game's)
-			game_data_move,   // PS5SX3 TB14: Game data location: move the game data folder to `key` (a folder of game_data_view's places)
-			game_data_empty,  // PS5SX3 TB14: ... or use `key` as it is (Start empty)
-			game_data_resume, // PS5SX3 TB14: ... go on with the move that stopped (game_data_view::pending_to)
-			game_data_move_all,     // PS5SX3 TB15: Move everything: all of PS5SX3's data (its root) to `key` (a place's root_folder)
-			game_data_root_resume,  // PS5SX3 TB15: ... go on with such a move that stopped (game_data_view::pending_root_to)
-			game_data_root_console, // PS5SX3 TB15: the drive of PS5SX3's data is not connected: the console's storage from the next start
-			disc_copy_folder,       // PS5SX3 TB15: the Game folders page: PS3 discs are copied to `key` (a folder of the list) from now on
-			cache_sizes,      // PS5SX3 TB15: Clear caches' card opened: the sizes of the game `key`'s caches (empty: every game's) (set_cache_plan)
-			cache_clear,      // PS5SX3 TB15: Cross on the card: clear `cache_choice` of the plan given (cache_finished)
-			disc_choice,      // PS5SX3 TB15: Triangle on the disc item: `key` "play" (play it from the drive) or "copy" (copy it to the console);
-			                  // TB18.1: for this time the disc is in, and "again" (copy it again although its copy is finished)
-			game_versions,    // PS5SX3 TB15.3: Game version's card opened: the versions of the game `key` (set_version_menu)
-			game_version_set, // PS5SX3 TB15.3: Cross on a version of the card: put the game `key` on `version` (version_finished)
-			home_tile,        // PS5SX3 game tiles: Triangle > Add to / Remove from Home Screen for the game `key` (`add`; shelf_hometile.h)
-			// PS5SX3 TB19.7: the RPCN account page's friends (shelf_rpcn.h; the program answers with set_rpcn_friends).
-			rpcn_friends,       // its friends list opened, or Triangle on it: sign in with the saved account (again after a failure), read the lists
-			rpcn_friend_add,    // send a friend request to `key` (an RPCN ID), or accept the one `key` sent
-			rpcn_friend_remove, // remove the friend `key`, reject the request `key` sent, or take back the one sent to `key`
-			rpcn_friends_close, // the page closed: the friends list's connection is let go (unless the XMB stays signed in: the launcher decides)
-			// PS5SX3 friends (shelf_friends.h): the Friends column and its page.
-			rpcn_chat_send,     // send `text` (shelf::chat_clean's) to the friend `key`
-			rpcn_chat_read,     // the conversation with the friend `key` was seen: its unread messages are read
-			rpcn_status,        // Online Status: look at RPCN again (its answer time)
-			// PS5SX3 friends step 2 (PS5SX3's server): your profile, and a friend's.
-			social_about,       // About me: `text`
-			social_builtin,     // a built-in picture: `number` (-1: no picture)
-			social_picture,     // a picture of your own: `key` "game:<a game's key>" (its icon) or "file" (avatar.png on a USB drive or in the PS5SX3 folder)
-			social_switch,      // `key` "share_trophies", "share_playing" or "discord" set to `add`
-			social_delete,      // everything PS5SX3's server keeps of you, deleted
-			social_rejoin,      // after a delete: PS5SX3's server used again (a new, empty profile)
-			social_friend,      // the friend `key`'s profile page opened: their trophies
-			social_shares,      // (2026-11-22) Friends' Settings opened for the game whose title ID is `key`
-			social_share,       // (2026-11-22) your settings for the game `key` shared: `text` (shelf::options_text), "" not any more
-			open_browser,       // (2026-11-22) the PS5's own web browser on the page `key` (Online Status: RPCN's live numbers)
-			cover_wanted,       // (2026-11-22) the LaunchBox image of a game you don't have: `key` its key, `text` its file (set_cover answers)
-			rpcn_invite_accept, // (2026-11-22) Cross on a friend's game invite: the invite `key` (its id) goes with the game that starts now (title ID `text`)
-			rpcn_invite_drop    // (2026-11-22) Square on it: the invite `key` taken off the list
-		};
-
+{
+    enum class type
+    {
+        none,
+        launch,          // boot games[game]
+        rescan,          // look for games again (and for new packages)
+        set_display_hz,  // the "display_hz" setting changed: the display mode should follow
+        rpcn_save,       // save the account fields below (PS5SX3 TB19.7: and the DNS server; the DNS server alone when the account is empty)
+        rpcn_test,       // save, then connect and authenticate with the account fields below
+        stop_install,    // stop installing packages
+        folders_changed, // TB8: the person added or removed a game folder (user_state::folders): give the list again and look for games
+        uninstall_plan,  // TB9: the Delete Game page opened: work out what deleting the game `key` takes (set_uninstall_plan)
+        uninstall,       // TB9: delete the game `key` as the plan given says, its save data too when `with_saves`
+        check_update,    // TB10: Settings > System Update > Check for updates: read latest.json (update_checked with what it says)
+        download_db,     // TB21: Settings > System Update > Download patches and settings: RPCS3's patch and config databases (db_downloaded)
+        install_update,  // TB10: Cross on "<build> is available: install now?": start the installer, then close (update_started)
+        quit,
+        launch_disc,     // PS5SX3 TB10: start the disc in the drive (set_disc), whose copy the library does not have yet
+        launch_xmb,      // Boot native PS3 XMB / VSH ("XMB (Test)" entry in Library)
+        restore_defaults, // PS5SX3 TB13: Cross on "Restore recommended settings?": put the game's own configuration aside (`key`; empty: every game's)
+        game_data_move,   // PS5SX3 TB14: Game data location: move the game data folder to `key` (a folder of game_data_view's places)
+        game_data_empty,  // PS5SX3 TB14: ... or use `key` as it is (Start empty)
+        game_data_resume, // PS5SX3 TB14: ... go on with the move that stopped (game_data_view::pending_to)
+        game_data_move_all,     // PS5SX3 TB15: Move everything: all of PS5SX3's data (its root) to `key` (a place's root_folder)
+        game_data_root_resume,  // PS5SX3 TB15: ... go on with such a move that stopped (game_data_view::pending_root_to)
+        game_data_root_console, // PS5SX3 TB15: the drive of PS5SX3's data is not connected: the console's storage from the next start
+        disc_copy_folder,       // PS5SX3 TB15: the Game folders page: PS3 discs are copied to `key` (a folder of the list) from now on
+        cache_sizes,      // PS5SX3 TB15: Clear caches' card opened: the sizes of the game `key`'s caches (empty: every game's) (set_cache_plan)
+        cache_clear,      // PS5SX3 TB15: Cross on the card: clear `cache_choice` of the plan given (cache_finished)
+        disc_choice,      // PS5SX3 TB15: Triangle on the disc item: `key` "play" (play it from the drive) or "copy" (copy it to the console);
+                          // TB18.1: for this time the disc is in, and "again" (copy it again although its copy is finished)
+        game_versions,    // PS5SX3 TB15.3: Game version's card opened: the versions of the game `key` (set_version_menu)
+        game_version_set, // PS5SX3 TB15.3: Cross on a version of the card: put the game `key` on `version` (version_finished)
+        home_tile,        // PS5SX3 game tiles: Triangle > Add to / Remove from Home Screen for the game `key` (`add`; shelf_hometile.h)
+        // PS5SX3 TB19.7: the RPCN account page's friends (shelf_rpcn.h; the program answers with set_rpcn_friends).
+        rpcn_friends,       // its friends list opened, or Triangle on it: sign in with the saved account (again after a failure), read the lists
+        rpcn_friend_add,    // send a friend request to `key` (an RPCN ID), or accept the one `key` sent
+        rpcn_friend_remove, // remove the friend `key`, reject the request `key` sent, or take back the one sent to `key`
+        rpcn_friends_close, // the page closed: the friends list's connection is let go (unless the XMB stays signed in: the launcher decides)
+        // PS5SX3 friends (shelf_friends.h): the Friends column and its page.
+        rpcn_chat_send,     // send `text` (shelf::chat_clean's) to the friend `key`
+        rpcn_chat_read,     // the conversation with the friend `key` was seen: its unread messages are read
+        rpcn_status,        // Online Status: look at RPCN again (its answer time)
+        // PS5SX3 friends step 2 (PS5SX3's server): your profile, and a friend's.
+        social_about,       // About me: `text`
+        social_builtin,     // a built-in picture: `number` (-1: no picture)
+        social_picture,     // a picture of your own: `key` "game:<a game's key>" (its icon) or "file" (avatar.png on a USB drive or in the PS5SX3 folder)
+        social_switch,      // `key` "share_trophies", "share_playing" or "discord" set to `add`
+        social_delete,      // everything PS5SX3's server keeps of you, deleted
+        social_rejoin,      // after a delete: PS5SX3's server used again (a new, empty profile)
+        social_friend,      // the friend `key`'s profile page opened: their trophies
+        social_shares,      // (2026-11-22) Friends' Settings opened for the game whose title ID is `key`
+        social_share,       // (2026-11-22) your settings for the game `key` shared: `text` (shelf::options_text), "" not any more
+        open_browser,       // (2026-11-22) the PS5's own web browser on the page `key` (Online Status: RPCN's live numbers)
+        cover_wanted,       // (2026-11-22) the LaunchBox image of a game you don't have: `key` its key, `text` its file (set_cover answers)
+        rpcn_invite_accept, // (2026-11-22) Cross on a friend's game invite: the invite `key` (its id) goes with the game that starts now (title ID `text`)
+        rpcn_invite_drop    // (2026-11-22) Square on it: the invite `key` taken off the list
+    };
 		type kind = type::none;
 		int game = -1;
 		std::string key;         // uninstall_plan, uninstall, restore_defaults: the game's key (restore_defaults: empty for every game)
