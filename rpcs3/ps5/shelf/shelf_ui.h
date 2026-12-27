@@ -574,8 +574,9 @@ namespace shelf
 		// PS5SX3 friends: a fifth category, Friends, as the PS3's last one: you, Add Friend, Messages, the requests, the friends; and Online Status in
 		// the Network column.
 		enum class xmb_cat { users, settings, game, network, friends, count };
-		enum class xmb_kind { player, quit, page, folder_recent, folder_favorites, game, empty, rpcn, discord, disc,
-			friend_me, friend_add, friend_messages, friend_invites, friend_feed, friend_met, friend_received, friend_entry, friend_sent, net_status };
+	enum class xmb_kind { player, quit, page, folder_recent, folder_favorites, game, empty, rpcn, discord, disc,
+    friend_me, friend_add, friend_messages, friend_invites, friend_feed, friend_met, friend_received, friend_entry, friend_sent, net_status,
+    xmb };   // "XMB (Test)" system entry at the top of the Library / Game column
 		struct xmb_item
 		{
 			xmb_kind kind = xmb_kind::empty;
