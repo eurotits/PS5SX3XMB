@@ -1,6 +1,3 @@
-<p align="center">
-  <img src=".github/images/ps5sx3-banner.jpg" alt="PS5SX3" width="100%">
-</p>
 
 <h3 align="center">RPCS3, the PS3 emulator, on a jailbroken PS5.</h3>
 
@@ -192,13 +189,7 @@ To see how other games run, look in the tested-games channel on [Discord](https:
 
 ## Known limitations
 
-- **Demanding games can be slow,** most of all on a regular PS5. A game that doesn't work in RPCS3 on a PC won't work here either.
-- **The first start of a game takes a while,** because its code is compiled first. Later starts are much quicker.
-- **Savestates** made with a newer build don't load in an older one, and some games can't load them at all.
-- **No PS3 Eye camera or PlayStation Move** yet.
-- **Some USB Blu-ray drives** don't work yet.
-- **Rest mode:** close a game that's on a USB drive first, or it can't read its files when the console wakes.
-- **KB-RPCS3** uses the same title ID and folder as PS5SX3. Keep only one of them on a console.
+- **THIS IS A WORK IN PROGRESS, TESTED SUCCESSFULLY ON ELNINOJB 14.40, WILL NOT WORK WITH EVERYGAME, USE COMPATIBILITY SETTING AND TUNE TO YOUR SYSTEM**
 
 ## Building from source
 
@@ -250,7 +241,7 @@ The PS5 code is in [`rpcs3/ps5/`](rpcs3/ps5/), and the build scripts are in [`to
 
 ## Credits
 
-PS5SX3 is made by **Phillow** ([@Phi10w](https://x.com/Phi10w)), **Bushigan** ([@Bushigan](https://x.com/Bushigan)) and **sword** ([@sword_pdf](https://x.com/sword_pdf)), with menu icons by **sl1kz**.
+PS5SX3 is made by **Phillow** ([@Phi10w](https://x.com/Phi10w)), **Bushigan** ([@Bushigan](https://x.com/Bushigan)) and **sword** ([@sword_pdf](https://x.com/sword_pdf)), with menu icons by **sl1kz** and XMB integration by **EUROLEAFE** ([@euroleafe](https://x.com/euroleafe)).
 
 It stands on the work of:
 
