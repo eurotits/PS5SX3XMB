@@ -3716,15 +3716,15 @@ namespace shelf
 			break;
 		}
 		case xmb_kind::folder_recent:
+			case xmb_kind::xmb:
+    hint(p, x, y, icon::cross, localize("Boot XMB"), a);
+    break;
 		case xmb_kind::folder_favorites:
 		case xmb_kind::page:
 		case xmb_kind::player:
 		case xmb_kind::rpcn:
 			hint(p, x, y, icon::cross, localize("Open"), a);
 			break;
-			case xmb_kind::xmb:
-    hint(p, x, y, icon::cross, localize("Boot XMB"), a);
-    break;
 		case xmb_kind::quit:
 		case xmb_kind::discord:
 			hint(p, x, y, icon::cross, localize("Select"), a);
@@ -10107,6 +10107,11 @@ case xmb_kind::xmb:
 			sub = localize("Closes the launcher and goes back to the console's home screen.");
 			icon = xi_power;
 			break;
+	case xmb_kind::xmb:
+    title = "XMB (Test)";
+    sub = localize("Boot the native PS3 XMB / VSH");
+    icon = xi_info;
+	break;
 		case xmb_kind::page:
 			title = localize(k_xmb_pages[it.index].name);
 			sub = localize(k_xmb_pages[it.index].sub);
