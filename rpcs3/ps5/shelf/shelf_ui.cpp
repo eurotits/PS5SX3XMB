@@ -5544,7 +5544,7 @@ namespace shelf
 		p.pop_alpha();
 	}
 
-	// ---- the XMB (2026-10-17, AI-assisted) ----
+	// ---- the actual XMB (2026-10-17, AI-assisted) ----
 
 	// A category's column: Users (the player, quitting), Settings (its pages), Game (the two folders, then the games; in a folder only its
 	// games), Network (the account, the Discord). A column with no game says why in an item of its own. xmb_rebuild() makes the focused
@@ -5591,33 +5591,34 @@ namespace shelf
 			break;
 		}
 		default:
-			if (!m_folder)
-			{
-				// TB10: the PS3 disc in the drive comes first, as on the PS3.
-				if (m_disc.present())
-				{
-					items.push_back({xmb_kind::disc, m_disc.game});
-				}
+    if (!m_folder)
+    {
+        // XMB (Test): system-style entry at the top of the Library only
+        items.push_back({xmb_kind::xmb, -1});
 
-				// TB14: the two folders only once the library has a game: without one both can only be empty (they count the library's
-				// games), and the column's words (the empty item) come right after the disc, or first.
-				if (!m_sorted.empty())
-				{
-					items.push_back({xmb_kind::folder_recent, -1});
-					items.push_back({xmb_kind::folder_favorites, -1});
-				}
-			}
+        // TB10: the PS3 disc in the drive comes first, as on the PS3.
+        if (m_disc.present())
+        {
+            items.push_back({xmb_kind::disc, m_disc.game});
+        }
 
-			for (const int g : m_view)
-			{
-				items.push_back({xmb_kind::game, g});
-			}
+        if (!m_sorted.empty())
+        {
+            items.push_back({xmb_kind::folder_recent, -1});
+            items.push_back({xmb_kind::folder_favorites, -1});
+        }
+    }
 
-			if (m_view.empty())
-			{
-				items.push_back({xmb_kind::empty, -1});
-			}
-			break;
+    for (const int g : m_view)
+    {
+        items.push_back({xmb_kind::game, g});
+    }
+
+    if (m_view.empty())
+    {
+        items.push_back({xmb_kind::empty, -1});
+    }
+    break;
 		}
 
 		return items;
@@ -5788,6 +5789,14 @@ namespace shelf
 		case xmb_kind::game:
 			start_launch();
 			break;
+case xmb_kind::xmb:
+{
+    ui_action a;
+    a.kind = ui_action::type::launch_xmb;
+    m_actions.push_back(a);
+    m_sounds.push_back(sound::select);
+    break;
+}
 		case xmb_kind::discord:
 			show_toast(PS5SX3_DISCORD_MARK_TEXT, 3.5f);
 			m_sounds.push_back(sound::select);
