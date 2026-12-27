@@ -3722,6 +3722,9 @@ namespace shelf
 		case xmb_kind::rpcn:
 			hint(p, x, y, icon::cross, localize("Open"), a);
 			break;
+			case xmb_kind::xmb:
+    hint(p, x, y, icon::cross, localize("Boot XMB"), a);
+    break;
 		case xmb_kind::quit:
 		case xmb_kind::discord:
 			hint(p, x, y, icon::cross, localize("Select"), a);
@@ -10149,7 +10152,12 @@ case xmb_kind::xmb:
 			}
 			break;
 		}
-		case xmb_kind::rpcn:
+		case xmb_kind::xmb:
+    title = "XMB (Test)";
+    sub = localize("Boot the native PS3 XMB / VSH");
+    icon = xi_info;   // system info icon (already the default)
+    break;
+case xmb_kind::rpcn:
 			title = localize("RPCN account");
 			sub = m_rpcn_host + "  ·  " + (m_rpcn_npid.empty() ? localize("Not set") : m_rpcn_npid);
 			icon = xi_rpcn;
